@@ -712,3 +712,136 @@ a.draw-thumb:hover img {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- Effects page ---------- */
+.effects-main {
+  background: #fff;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 20px 56px;
+}
+
+.effects-page .page-head {
+  padding: 32px 0 16px;
+  border-bottom: none;
+}
+
+.effects-page .page-head h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+}
+
+.effects-intro {
+  margin-bottom: 28px;
+}
+
+.effects-intro__line {
+  margin: 0 0 4px;
+  color: #9db2c0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.effect-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 36px 0;
+}
+
+.effect-project {
+  margin-bottom: 8px;
+}
+
+.effect-project__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.effect-project__name {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2b6cb0;
+}
+
+.effect-project__meta,
+.effect-project__line {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.effect-project__note {
+  margin: 10px 0;
+  color: #b1b1b1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.effect-project__list {
+  margin: 0 0 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.effect-project__list li {
+  position: relative;
+  padding-left: 1em;
+  margin-bottom: 4px;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.effect-project__list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+.effect-project__media {
+  min-width: 0;
+}
+
+.effect-project__video .video {
+  width: 100%;
+}
+
+.effect-project__media .effect-project__video + .effect-project__video {
+  margin-top: 12px;
+}
+
+.effect-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.effect-gallery__item {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+  line-height: 0;
+}
+
+.effect-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .effect-project__top {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .effect-gallery {
+    grid-template-columns: 1fr;
+  }
+}
