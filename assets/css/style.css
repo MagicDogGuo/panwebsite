@@ -508,6 +508,54 @@ a.g-item:hover img { opacity: 0.88; }
   text-align: center;
 }
 
+/* projects page layout */
+.projects-page .section-title {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.projects-subtitle {
+  margin: 0 0 20px;
+  font-size: 1rem;
+}
+
+.projects-layout {
+  align-items: start;
+}
+
+.projects-text p {
+  margin: 8px 0;
+}
+
+.projects-hint {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 16px;
+}
+
+.projects-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.projects-gallery__item {
+  margin: 0;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.projects-gallery__item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+a.projects-gallery__item:hover img {
+  opacity: 0.88;
+}
+
 /* ---------- Interaction page ---------- */
 .interaction-main {
   background: #fff;
