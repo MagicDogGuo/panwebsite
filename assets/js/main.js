@@ -31,4 +31,54 @@
       });
     });
   }
+
+  // Draw page lightbox
+  var lightboxLinks = document.querySelectorAll("[data-lightbox]");
+  if (lightboxLinks.length) {
+    var lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.hidden = true;
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML =
+      '<button type="button" class="lightbox__close" aria-label="關閉">×</button>' +
+      '<img class="lightbox__img" alt="">';
+    document.body.appendChild(lb);
+
+    var lbImg = lb.querySelector(".lightbox__img");
+    var lbClose = lb.querySelector(".lightbox__close");
+
+    function openLightbox(src) {
+      lbImg.src = src;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lb.hidden = true;
+      lbImg.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+
+    lightboxLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        openLightbox(link.getAttribute("href"));
+      });
+    });
+
+    lbClose.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lb.hidden && e.key === "Escape") closeLightbox();
+    });
+  }
 })();
