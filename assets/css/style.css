@@ -1132,6 +1132,17 @@ a.draw-thumb:hover img {
   grid-column: span 1;
 }
 
+.spine-symbol__set + .spine-symbol__set {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.spine-symbol__set .g-item img {
+  width: 100%;
+  height: auto;
+}
+
 @media (max-width: 700px) {
   .spine-row {
     grid-template-columns: 1fr;
