@@ -962,6 +962,38 @@ a.draw-thumb:hover img {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.effect-gallery--stack {
+  grid-template-columns: 1fr;
+  margin-top: 8px;
+}
+
+.effect-gallery--stack .effect-gallery__item {
+  aspect-ratio: auto;
+}
+
+.effect-gallery__item--video {
+  aspect-ratio: auto;
+  background: #000;
+}
+
+.effect-gallery__item--video .video {
+  width: 100%;
+}
+
+.effect-project__pair .effect-gallery {
+  min-width: 0;
+}
+
+.effect-project__pair + .effect-project__pair {
+  margin-top: 12px;
+}
+
+.effect-gallery + .effect-gallery,
+.effect-gallery + .effect-project__video,
+.effect-project__video + .effect-project__video {
+  margin-top: 12px;
+}
+
 .effect-gallery__item--dark {
   background: #000;
 }
@@ -1009,5 +1041,110 @@ a.draw-thumb:hover img {
   .effect-project__pair {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+}
+
+/* ---------- Spine page ---------- */
+.spine-page .g-item {
+  background: #000;
+}
+
+.spine-page .g-item img {
+  object-fit: contain;
+  aspect-ratio: auto;
+  display: block;
+}
+
+.spine-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+  align-items: stretch;
+}
+
+.spine-row--full {
+  grid-template-columns: 1fr;
+}
+
+.spine-row > .g-item,
+.spine-row > .video-cell {
+  margin: 0;
+  min-width: 0;
+}
+
+.spine-row .gallery {
+  margin: 0;
+}
+
+.gallery--grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gallery--spine-chars {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery--spine-chars .video-cell {
+  grid-column: 1 / -1;
+}
+
+.gallery--spine-bg-videos {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery--spine-bg-videos .video-cell {
+  grid-column: span 1;
+}
+
+.gallery--spine-stack {
+  grid-template-columns: 1fr;
+}
+
+.gallery--spine-stack .g-item img {
+  width: 100%;
+  height: auto;
+}
+
+.gallery--spine-bigwin {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery--spine-bigwin .g-item img {
+  width: 100%;
+  height: auto;
+}
+
+.gallery--spine-videos-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gallery--spine-videos-3 .video-cell {
+  grid-column: span 1;
+}
+
+.spine-row .video-cell,
+.gallery--grid-2 .video-cell,
+.gallery--spine-bg-videos .video-cell,
+.gallery--spine-videos-3 .video-cell {
+  grid-column: span 1;
+}
+
+@media (max-width: 700px) {
+  .spine-row {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery--spine-chars,
+  .gallery--spine-bg-videos,
+  .gallery--spine-bigwin,
+  .gallery--spine-videos-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery--grid-2 {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
