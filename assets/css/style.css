@@ -958,13 +958,56 @@ a.draw-thumb:hover img {
   display: block;
 }
 
+.effect-gallery--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.effect-gallery__item--dark {
+  background: #000;
+}
+
+.effect-gallery__item--dark img,
+.effect-gallery__item--contain img {
+  object-fit: contain;
+}
+
+.effect-project__info--block {
+  margin-bottom: 20px;
+}
+
+.effect-project__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.effect-project__thumb {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  line-height: 0;
+}
+
+.effect-project__thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 @media (max-width: 768px) {
   .effect-project__top {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .effect-gallery {
+  .effect-gallery,
+  .effect-gallery--3 {
     grid-template-columns: 1fr;
+  }
+
+  .effect-project__pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
